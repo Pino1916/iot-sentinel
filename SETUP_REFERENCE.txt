@@ -1,0 +1,10 @@
+Setup reference
+===============
+
+README.md is the setup guide for this project. It covers Windows 11, macOS,
+Fedora/Linux, the SQLite quick start, PostgreSQL setup, CLI commands, and scan
+limits.
+
+Older notes in this file described only the original development computer and
+predated the current application. Follow README.md when setting up a fresh
+machine.
