@@ -11,7 +11,9 @@ IoT Sentinel is a local network inventory and security review tool. It combines 
 - Discover devices on an authorized private network from the CLI.
 - Review potential CVEs, lifecycle evidence, recommendations, and scan history from the CLI.
 
-The dashboard is read-only. It does not start scans or change inventory data. Network discovery remains an explicit CLI operation.
+The dashboard reads saved records and, on a local install, **Refresh devices** displays the target network and asks the operator to confirm authorization before discovery. When multiple private networks are detected, select the Wi-Fi subnet that contains the devices. The scan combines local ARP, ICMP, and common TCP probes; a phone may still be hidden by router client isolation or device privacy settings. **PatchLife** shows lifecycle evidence, support end dates, saved vulnerability findings, and update recommendations. Recommendations are advisory records; IoT Sentinel does not install device firmware. Set `ENABLE_NETWORK_SCANNING=false` for a public cloud deployment because the cloud server cannot scan each visitor's LAN.
+
+The dashboard uses the latest completed scan from the shared SQLAlchemy database, including scans run through the CLI. Web scan results are de-duplicated without changing the CLI's scan pipeline or output. PatchLife uses its public JSON feed and requires no key. `PATCHLIFE_API_URL` can override the default endpoint; `HTTP_TIMEOUT_SECONDS` controls the request timeout. Exact model matches only are imported, so unknown or ambiguous products remain **Unknown**. No migration is required because lifecycle results use the existing `lifecycle_records` table. PatchLife data is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and is attributed in the app.
 
 ## Run the web app
 
@@ -63,8 +65,9 @@ Open the URL printed by Vite, usually [http://localhost:5173](http://localhost:5
 
 - **Network:** shows this computer, detected private network details, and an overview of saved inventory.
 - **Devices:** searches saved device records and opens each device's details.
+- **PatchLife:** shows recorded support lifecycle evidence, vulnerability findings, and update recommendations.
 - **More:** explains the local data source and provides theme controls.
-- **Quick actions:** refreshes the displayed inventory data, copies this computer's IP and MAC, or opens About.
+- **Refresh devices:** discovers hosts on the selected network after authorization is confirmed, then updates saved inventory.
 
 If IP or MAC is unavailable, check that the computer has an active network interface. A MAC address may not be exposed by virtual, privacy-randomized, or restricted interfaces.
 
@@ -84,7 +87,7 @@ The default database is local SQLite at `iot_sentinel.db`. Use PostgreSQL only w
 
 ## Network scanning and security notes
 
-Only scan a private network you own or are authorized to assess. The discovery command shows the target range and asks for confirmation before scanning. Install Nmap for discovery. The default scan checks for live hosts; `--services` adds limited top-100 TCP service detection. It does not exploit devices, attempt credentials, or perform a full port sweep.
+Only scan a private network you own or are authorized to assess. The CLI and local web dashboard show the target range and ask for confirmation before scanning. Install Nmap for discovery. The default scan checks for live hosts; the CLI's `--services` option adds limited top-100 TCP service detection. Discovery does not exploit devices, attempt credentials, or perform a full port sweep.
 
 NVD keyword matches are potential findings, not confirmation that a device is vulnerable. Verify the exact product and version before confirming a CVE. Synthetic records loaded by `demo` are illustrative and are labelled as demo data.
 
@@ -108,7 +111,7 @@ npm run build
 ## Project layout
 
 - `app/main.py`: CLI
-- `app/web.py`: local read-only dashboard API
+- `app/web.py`: dashboard API and explicitly authorized local network scanning
 - `app/services/`: discovery, inventory, identification, and security review
 - `app/models/`: SQLAlchemy data models
 - `migrations/`: Alembic database migrations

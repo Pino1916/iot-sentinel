@@ -53,6 +53,7 @@ button { color: inherit; }
 .device-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(270px, .85fr); gap: 17px; align-items: start; }
 .device-panel, .side-card { border: 1px solid #272a33; background: #15161b; border-radius: 12px; overflow: hidden; }
 .panel-toolbar { height: 55px; padding: 0 17px; border-bottom: 1px solid #272a32; display: flex; align-items: center; justify-content: space-between; }
+.toolbar-actions { display: flex; align-items: center; gap: 5px; }
 .online-caption { display: flex; align-items: center; gap: 8px; color: #e5e9ee; font-size: 11px; }.muted { color: #858d99; }
 .online-caption .online-dot { width: 6px; height: 6px; }
 .search-box { height: 30px; width: 180px; background: #101115; color: #7e8794; border: 1px solid #292b33; display: flex; align-items: center; gap: 7px; padding: 0 8px; border-radius: 7px; }
@@ -145,6 +146,17 @@ button { color: inherit; }
 .search-box input::placeholder { color: #a0a8b4; }
 .search-box { color: #a0a8b4; }
 .privacy-note { color: #929ba8; }
+.network-select { max-width: 220px; min-width: 145px; border: 1px solid #343740; border-radius: 7px; background: #1b1d24; color: #dce1e7; padding: 7px 9px; font-size: 10px; }
+.live-tag { border-radius: 4px; padding: 3px 5px; font-size: 7px; letter-spacing: .04em; color: #65d9c1; background: #14302b; border: 1px solid #285749; white-space: nowrap; }
+.inventory-controls { display: flex; align-items: center; gap: 8px; }
+.filter-select { min-width: 122px; }
+.empty-live-note { margin: 0 0 12px; padding: 10px 13px; border: 1px solid #343740; border-radius: 8px; background: #17191f; color: #aab2be; font-size: 10px; }
+.patchlife-card a { display: inline-block; margin-top: 12px; color: #62d5df; font-size: 10px; }
+.patchlife-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.patchlife-card { min-width: 0; }
+.patchlife-card .side-title > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lifecycle-badge { margin-left: auto; border-radius: 5px; background: #202720; color: #a9d9b6; padding: 4px 7px; font-size: 9px; white-space: nowrap; }
+@media (max-width: 760px) { .patchlife-list { grid-template-columns: 1fr; } .network-select { max-width: 155px; min-width: 105px; } .inventory-controls { width: 100%; justify-content: space-between; } .filter-select { min-width: 120px; } }
 
 .app-shell[data-theme='light'] { color: #18202a; background: radial-gradient(ellipse at 50% -30%, #e5edf4 0, #f4f6f8 48rem); }
 .app-shell[data-theme='light'] .topbar { background: #ffffffed; border-color: #d9dfe6; }
